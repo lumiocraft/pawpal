@@ -1,4 +1,4 @@
-module github.com/botyoiu852/lumio-pawpal
+module github.com/lumiocraft/lumio-pawpal
 
 go 1.22
 

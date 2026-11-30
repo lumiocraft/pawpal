@@ -88,7 +88,7 @@ We looked at what people complain about with the classics (Shimeji, Shijima, VPe
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/botyoiu852/lumio-pawpal.git
+git clone https://github.com/lumiocraft/lumio-pawpal.git
 cd lumio-pawpal
 go test ./...
 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-pawpal.exe ./cmd/lumio-pawpal

@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/botyoiu852/lumio-pawpal/internal/pet"
+	"github.com/lumiocraft/lumio-pawpal/internal/pet"
 )
 
 var version = "dev"
