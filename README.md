@@ -5,10 +5,10 @@
 <h1 align="center">Lumio PawPal</h1>
 
 <p align="center">
-[![CI](https://github.com/lumiocraft/lumio-pawpal/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-pawpal/actions/workflows/ci.yml)
-  [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-pawpal)](https://github.com/lumiocraft/lumio-pawpal/releases/latest)
-  [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-pawpal)](LICENSE)
-  ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6)
+  <a href="https://github.com/lumiocraft/lumio-pawpal/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-pawpal/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/lumiocraft/lumio-pawpal/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-pawpal" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-pawpal" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6" alt="Platform">
 </p>
 
 <p align="center">
