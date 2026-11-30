@@ -357,12 +357,14 @@ func SelfTest() error {
 			Y: work.Y + work.H*0.5,
 		}
 		a.step(1.0/30, cur, work)
+		if i == 120 {
+			if err := writeSnapshot(a); err != nil {
+				return err
+			}
+		}
 	}
 	if a.frames < 100 {
 		return fmt.Errorf("only %d frames drawn", a.frames)
-	}
-	if err := writeSnapshot(a); err != nil {
-		return err
 	}
 	return nil
 }
