@@ -361,6 +361,9 @@ func SelfTest() error {
 	if a.frames < 100 {
 		return fmt.Errorf("only %d frames drawn", a.frames)
 	}
+	if err := writeSnapshot(a); err != nil {
+		return err
+	}
 	return nil
 }
 
