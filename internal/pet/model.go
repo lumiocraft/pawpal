@@ -62,8 +62,9 @@ type Model struct {
 // NewModel creates a pet at the bottom-right of a 1920x1080 screen.
 func NewModel(seed int64) *Model {
 	m := &Model{
-		rnd:  rand.New(rand.NewSource(seed)),
-		work: Rect{0, 0, 1920, 1080},
+		rnd:    rand.New(rand.NewSource(seed)),
+		work:   Rect{0, 0, 1920, 1080},
+		Follow: true,
 	}
 	m.Pos = Point{1680, 1000}
 	m.restY = 1000
