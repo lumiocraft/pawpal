@@ -203,7 +203,8 @@ type Options struct {
 
 // Config is stored in %AppData%\Lumio\PawPal\config.json.
 type Config struct {
-	X, Y   int32   `json:"x,omitempty"`
+	X      int32   `json:"x,omitempty"`
+	Y      int32   `json:"y,omitempty"`
 	Set    bool    `json:"placed,omitempty"`
 	Char   string  `json:"char,omitempty"`
 	Scale  float64 `json:"scale,omitempty"`
@@ -348,7 +349,7 @@ func SelfTest() error {
 	pSystemParametersInf.Call(spiGetWorkArea, 0, uintptr(unsafe.Pointer(&wa)), 0)
 	work := pet.Rect{X: float64(wa.Left), Y: float64(wa.Top), W: float64(wa.Right - wa.Left), H: float64(wa.Bottom - wa.Top)}
 	if work.W < 200 || work.H < 200 {
-		work = pet.Rect{0, 0, 1280, 720}
+		work = pet.Rect{X: 0, Y: 0, W: 1280, H: 720}
 	}
 	for i := 0; i < 180; i++ {
 		cur := pet.Point{
@@ -453,7 +454,7 @@ func (a *app) workArea() pet.Rect {
 	var wa rect
 	pSystemParametersInf.Call(spiGetWorkArea, 0, uintptr(unsafe.Pointer(&wa)), 0)
 	if wa.Right-wa.Left < 200 || wa.Bottom-wa.Top < 200 {
-		return pet.Rect{0, 0, 1280, 720}
+		return pet.Rect{X: 0, Y: 0, W: 1280, H: 720}
 	}
 	return pet.Rect{X: float64(wa.Left), Y: float64(wa.Top), W: float64(wa.Right - wa.Left), H: float64(wa.Bottom - wa.Top)}
 }
