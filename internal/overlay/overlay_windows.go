@@ -531,7 +531,7 @@ func (a *app) tick() {
 
 // draw renders the current pose and pushes it to the layered window.
 func (a *app) draw() {
-	img := pet.FrameNoBackground(a.canvas, pet.Critters[a.model.Char], a.model.Pose(), baseCanvas*a.cfg.Scale)
+	img := pet.FrameNoBackground(a.canvas, pet.Critters[a.model.Char], a.model.Pose(), baseCanvas*a.cfg.Scale*0.62)
 	px := img.Pix
 	for i := 0; i+3 < len(px); i += 4 {
 		al := uint32(px[i+3])

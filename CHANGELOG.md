@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2026-11-30
+
+- Fix: at the default size the pet was drawn as large as its window, so its head was cut off at the top. It is now drawn at 62% of the window and fits with room for the hop and pounce.
+
 ## 1.0.0 - 2026-11-30
 
 First release.
