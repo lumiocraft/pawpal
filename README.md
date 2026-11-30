@@ -27,6 +27,13 @@
 
 ---
 
+
+## Real screenshot
+
+The running window itself, not a mock-up: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner. The window is transparent, so it is shown on a plain dark backdrop.
+
+<p align="center"><img src="assets/real-window.png" alt="Real screenshot of lumio-pawpal from the Windows CI runner"></p>
+
 ## What it does
 
 - **Follows your cursor.** Move the mouse and it trots after you, hopping a little, then stops at a polite distance instead of sitting on your pointer.
