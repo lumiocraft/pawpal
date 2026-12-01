@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.2 - 2026-12-01
+
+Colors only, no behavior change. Base is warm cream and charcoal; each critter keeps its own warm or green color.
+
+- Ghost and bunny are warm off-white (they were pale periwinkle and lavender). The slime is amber instead of teal.
+- Zzz marks are amber instead of periwinkle. Demo and sheet backgrounds, floor and cursor outline are warm cream and brown. The CI window backdrop is warm charcoal instead of navy.
+- Highlight, ground shadow, cheeks, mouth and eye glints are flat opaque solid colors (the shadow shrinks when the pet hops instead of fading). Only the heart and Zzz fade out as they rise.
+- The demo GIF uses a palette built from each frame. The old fixed web palette turned the background gray and added teal and magenta dither specks.
+- README images are redrawn. The old "real screenshot" was taken on a navy backdrop and is removed until CI records a new one.
+
 ## 1.0.1 - 2026-11-30
 
 - Fix: at the default size the pet was drawn as large as its window, so its head was cut off at the top. It is now drawn at 62% of the window and fits with room for the hop and pounce.

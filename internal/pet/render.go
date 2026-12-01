@@ -47,18 +47,18 @@ var Critters = []Critter{
 	},
 	{
 		Key: "mallow", Name: "Mallow", Blurb: "a bunny that hops instead of walking",
-		Kind: KindBunny, Body: RGB(0xF3EDF7), Belly: RGB(0xFFFDFF), Accent: RGB(0xF2B8D0),
-		Eye: RGB(0x3B2C3C), HeadScale: 1,
+		Kind: KindBunny, Body: RGB(0xF3ECE4), Belly: RGB(0xFFFDFA), Accent: RGB(0xF2B8D0),
+		Eye: RGB(0x3A2E2A), HeadScale: 1,
 	},
 	{
 		Key: "boo", Name: "Boo", Blurb: "a friendly ghost, floats a little",
-		Kind: KindGhost, Body: RGB(0xE7E9FF), Belly: RGB(0xFFFFFF), Accent: RGB(0xB9BDF0),
-		Eye: RGB(0x2E2F4A), HeadScale: 1,
+		Kind: KindGhost, Body: RGB(0xEFE8DC), Belly: RGB(0xFFFFFF), Accent: RGB(0xC9BBA6),
+		Eye: RGB(0x3A2E2A), HeadScale: 1,
 	},
 	{
 		Key: "jelly", Name: "Jelly", Blurb: "a wobbling slime, no bones at all",
-		Kind: KindSlime, Body: RGB(0x8FE3D9), Belly: RGB(0xD9FBF7), Accent: RGB(0x4FBDB2),
-		Eye: RGB(0x1F3A38), HeadScale: 1,
+		Kind: KindSlime, Body: RGB(0xF2A65A), Belly: RGB(0xFBE0BE), Accent: RGB(0xD9822B),
+		Eye: RGB(0x3A2A1C), HeadScale: 1,
 	},
 }
 
@@ -132,11 +132,9 @@ func Draw(c *Canvas, cr Critter, p Pose, size float64) {
 
 	// Ground shadow.
 	shadowW := bodyR * 1.15 * sx
-	alpha := 0.16 * (1 - hop/(14*u))
-	if alpha < 0.03 {
-		alpha = 0.03
-	}
-	c.Ellipse(cx, ground+2*u, shadowW, 4.2*u, 0, Color{A: 1}.WithA(alpha).blend(0x000000))
+	// Solid, opaque: it shrinks as the pet hops instead of fading.
+	shrink := 1 - 0.35*math.Min(1, math.Max(0, hop/(14*u)))
+	c.Ellipse(cx, ground+2*u, shadowW*shrink, 4.2*u, 0, RGB(0x8A7A68))
 
 	// Tail behind the body.
 	if cr.Kind == KindCat || cr.Kind == KindDog {
@@ -223,9 +221,10 @@ func drawBlob(c *Canvas, cr Critter, p Pose, cx, feet, rx, ry, u float64) {
 	c.Ellipse(cx, cy, rx, ry, 0, cr.Body)
 	c.Ellipse(cx, feet-3*u, rx*1.02, ry*0.18, 0, cr.Body)
 	c.Ellipse(cx, cy+ry*0.22, rx*0.55, ry*0.4, 0, cr.Belly)
-	// A couple of shine spots.
-	c.Ellipse(cx-rx*0.45, cy-ry*0.45, rx*0.12, ry*0.09, -0.5, Color{A: 1}.WithA(0.55).blend(0xFFFFFF))
-	c.Circle(cx+rx*0.5, cy-ry*0.2, rx*0.06, Color{A: 1}.WithA(0.4).blend(0xFFFFFF))
+	// Two flat opaque highlight spots in a lighter tint of the body.
+	hl := Mix(cr.Body, RGB(0xFFFFFF), 0.6).WithA(1)
+	c.Ellipse(cx-rx*0.45, cy-ry*0.45, rx*0.12, ry*0.09, -0.5, hl)
+	c.Circle(cx+rx*0.5, cy-ry*0.2, rx*0.06, hl)
 }
 
 func drawEars(c *Canvas, cr Critter, p Pose, hx, hy, hr, u float64) {
@@ -302,16 +301,16 @@ func drawFace(c *Canvas, cr Critter, p Pose, hx, hy, hr, u float64) {
 			}
 			c.Ellipse(ex, eyeY, eyeR, eyeR*(1-0.6*p.Blink), 0, cr.Eye)
 			// Pupil highlight.
-			c.Circle(ex-p.LookX*eyeR*0.25+eyeR*0.3, eyeY-p.LookY*eyeR*0.25-eyeR*0.35, eyeR*0.3, Color{A: 1}.WithA(0.9).blend(0xFFFFFF))
+			c.Circle(ex-p.LookX*eyeR*0.25+eyeR*0.3, eyeY-p.LookY*eyeR*0.25-eyeR*0.35, eyeR*0.3, RGB(0xFFFFFF))
 			// Look direction: a soft glint that shifts with the cursor.
-			c.Circle(ex+p.LookX*eyeR*0.45, eyeY+p.LookY*eyeR*0.45, eyeR*0.22, Color{A: 1}.WithA(0.5).blend(0xFFFFFF))
+			c.Circle(ex+p.LookX*eyeR*0.45, eyeY+p.LookY*eyeR*0.45, eyeR*0.22, RGB(0xFFFFFF))
 		}
 	}
 
 	// Cheeks.
 	if p.Mood == MoodHappy || p.Mood == MoodIdle {
 		for _, s := range []float64{-1, 1} {
-			c.Ellipse(hx+s*hr*0.62, hy+hr*0.28, hr*0.16, hr*0.1, 0, cr.Accent.WithA(0.45))
+			c.Ellipse(hx+s*hr*0.62, hy+hr*0.28, hr*0.16, hr*0.1, 0, Mix(cr.Body, cr.Accent, 0.5).WithA(1))
 		}
 	}
 
@@ -324,14 +323,14 @@ func drawFace(c *Canvas, cr Critter, p Pose, hx, hy, hr, u float64) {
 	case p.Mood == MoodHappy || p.MouthOpen > 0.2:
 		w := hr * 0.22
 		h := hr * 0.16 * math.Max(p.MouthOpen, 0.5)
-		c.Ellipse(hx, mouthY, w, h, 0, Color{A: 1}.WithA(0.85).blend(0x5A3B3B))
+		c.Ellipse(hx, mouthY, w, h, 0, RGB(0x5A3B3B))
 		if cr.Kind == KindDog {
 			c.Ellipse(hx, mouthY+h*0.5, w*0.45, h*0.55, 0, RGB(0xF08080))
 		}
 	case p.Mood == MoodDizzy:
 		c.Curve([]Point{{hx - hr*0.16, mouthY}, {hx, mouthY - hr*0.06}, {hx + hr*0.16, mouthY}}, 1.5*u, cr.Eye)
 	case p.Mood == MoodSleep:
-		c.Ellipse(hx, mouthY, hr*0.07, hr*0.05, 0, cr.Eye.WithA(0.7))
+		c.Ellipse(hx, mouthY, hr*0.07, hr*0.05, 0, cr.Eye)
 	default:
 		// A small "w" mouth.
 		c.Curve([]Point{
@@ -344,7 +343,7 @@ func drawFace(c *Canvas, cr Critter, p Pose, hx, hy, hr, u float64) {
 		for _, s := range []float64{-1, 1} {
 			for i := 0; i < 2; i++ {
 				y := mouthY - hr*0.1 + float64(i)*hr*0.14
-				c.Stroke(hx+s*hr*0.72, y, hx+s*hr*1.12, y-1.5*u+float64(i)*2.5*u, 0.7*u, cr.Eye.WithA(0.3))
+				c.Stroke(hx+s*hr*0.72, y, hx+s*hr*1.12, y-1.5*u+float64(i)*2.5*u, 0.7*u, Mix(cr.Body, cr.Eye, 0.4).WithA(1))
 			}
 		}
 	}
@@ -381,7 +380,7 @@ func drawZzz(c *Canvas, x, y, t, opacity, u float64) {
 		oy := y - float64(i)*9*u - ph*10*u
 		a := opacity * (1 - ph) * 0.9
 		size := (3.5 + float64(i)*1.4) * u
-		col := RGB(0x8FA8FF).WithA(a)
+		col := RGB(0xD9822B).WithA(a)
 		c.Stroke(ox-size, oy-size, ox+size, oy-size, 1.2*u, col)
 		c.Stroke(ox+size, oy-size, ox-size, oy+size, 1.2*u, col)
 		c.Stroke(ox-size, oy+size, ox+size, oy+size, 1.2*u, col)
@@ -391,7 +390,7 @@ func drawZzz(c *Canvas, x, y, t, opacity, u float64) {
 // DrawCursor draws a small arrow pointer, used only in demo frames.
 func DrawCursor(c *Canvas, x, y, size float64) {
 	s := size
-	outline := RGB(0x1E1B2E).WithA(0.9)
+	outline := RGB(0x2A211C)
 	white := RGB(0xFFFFFF)
 	pts := []Point{
 		{x, y}, {x, y + s*1.05}, {x + s*0.28, y + s*0.80}, {x + s*0.46, y + s*1.18},

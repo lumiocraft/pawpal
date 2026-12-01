@@ -3,12 +3,12 @@ package pet
 import (
 	"image"
 	"image/color"
-	"image/color/palette"
 	"image/draw"
 	"image/gif"
 	"image/png"
 	"math"
 	"os"
+	"sort"
 )
 
 // Frame renders one demo frame with a soft card background. cursor, when not
@@ -17,16 +17,16 @@ import (
 // keep the pet centred.
 func Frame(m *Model, w, h int, cursor, origin *Point) *image.NRGBA {
 	c := NewCanvas(w, h, 3)
-	c.Fill(0, 0, float64(w), float64(h), RGB(0xF8F5FF), func(x, y float64) bool { return true })
+	c.Fill(0, 0, float64(w), float64(h), RGB(0xFAF6EE), func(x, y float64) bool { return true })
 	// A soft floor.
-	c.Ellipse(float64(w)/2, float64(h)*0.84+6, float64(w)*0.36, 9, 0, RGB(0xCFC4EA).WithA(0.35))
+	c.Ellipse(float64(w)/2, float64(h)*0.84+6, float64(w)*0.36, 9, 0, RGB(0xEADFCB))
 
 	ox, oy := 0.0, 0.0
 	if origin != nil {
 		ox, oy = m.Pos.X-origin.X, m.Pos.Y-origin.Y
 	}
 	// Draw the pet at the frame centre, shifted by how far it has moved.
-	c.Ellipse(float64(w)/2+ox, float64(h)*0.84+oy+6, float64(w)*0.30, 9, 0, RGB(0xCFC4EA).WithA(0.35))
+	c.Ellipse(float64(w)/2+ox, float64(h)*0.84+oy+6, float64(w)*0.30, 9, 0, RGB(0xEADFCB))
 	Draw(c, Critters[m.Char], m.Pose(), 110)
 
 	if cursor != nil {
@@ -89,8 +89,8 @@ func WriteDemoGIF(path string, charIndex int) error {
 			napped = true
 		}
 		img := Frame(m, w, h, &cur, &origin)
-		pal := image.NewPaletted(img.Bounds(), palette.Plan9)
-		draw.FloydSteinberg.Draw(pal, pal.Bounds(), img, image.Point{})
+		pal := image.NewPaletted(img.Bounds(), framePalette(img))
+		draw.Draw(pal, pal.Bounds(), img, image.Point{}, draw.Src)
 		frames = append(frames, pal)
 	}
 
@@ -107,7 +107,7 @@ func WriteDemoGIF(path string, charIndex int) error {
 		Image:     frames,
 		Delay:     delays,
 		LoopCount: 0,
-		Config:    image.Config{ColorModel: color.Palette(palette.Plan9), Width: w, Height: h},
+		Config:    image.Config{ColorModel: frames[0].Palette, Width: w, Height: h},
 	})
 }
 
@@ -117,8 +117,8 @@ func WriteSheet(path string) error {
 	w := cell * len(Critters)
 	h := 170
 	c := NewCanvas(w, h, 3)
-	c.Fill(0, 0, float64(w), float64(h), RGB(0xFBF8FF), func(x, y float64) bool { return true })
-	c.Ellipse(float64(w)/2, float64(h)*0.86, float64(w)*0.42, 8, 0, RGB(0xCFC4EA).WithA(0.35))
+	c.Fill(0, 0, float64(w), float64(h), RGB(0xFBF7F0), func(x, y float64) bool { return true })
+	c.Ellipse(float64(w)/2, float64(h)*0.86, float64(w)*0.42, 8, 0, RGB(0xEADFCB))
 	for i, cr := range Critters {
 		// Draw each critter into its own cell by offsetting the canvas origin.
 		sub := NewCanvas(cell, h, 3)
@@ -167,4 +167,37 @@ func blit(c *Canvas, img *image.NRGBA, ox, oy int) {
 			}
 		}
 	}
+}
+
+// framePalette picks the 255 most used colors of a frame (5 bits per
+// channel). It keeps the real hues; a fixed web palette turned the warm
+// background gray and added teal and magenta dither specks.
+func framePalette(img image.Image) color.Palette {
+	count := map[uint32]int{}
+	b := img.Bounds()
+	for y := b.Min.Y; y < b.Max.Y; y++ {
+		for x := b.Min.X; x < b.Max.X; x++ {
+			r, g, bl, _ := img.At(x, y).RGBA()
+			count[(r>>11)<<10|(g>>11)<<5|bl>>11]++
+		}
+	}
+	keys := make([]uint32, 0, len(count))
+	for k := range count {
+		keys = append(keys, k)
+	}
+	sort.Slice(keys, func(i, j int) bool {
+		if count[keys[i]] != count[keys[j]] {
+			return count[keys[i]] > count[keys[j]]
+		}
+		return keys[i] < keys[j]
+	})
+	if len(keys) > 255 {
+		keys = keys[:255]
+	}
+	pal := color.Palette{color.RGBA{0, 0, 0, 255}}
+	for _, k := range keys {
+		r, g, bl := uint8(k>>10&31)<<3|4, uint8(k>>5&31)<<3|4, uint8(k&31)<<3|4
+		pal = append(pal, color.RGBA{r, g, bl, 255})
+	}
+	return pal
 }
