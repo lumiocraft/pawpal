@@ -19,7 +19,7 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/lumiocraft/lumio-pawpal/internal/pet"
+	"github.com/lumiocraft/pawpal/internal/pet"
 )
 
 var (
@@ -126,7 +126,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioPawPal"
-	repoURL    = "https://github.com/lumiocraft/lumio-pawpal"
+	repoURL    = "https://github.com/lumiocraft/pawpal"
 
 	baseCanvas = 240.0
 	groundFrac = 0.84

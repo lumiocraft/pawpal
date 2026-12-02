@@ -21,15 +21,15 @@ jobs:
       - run: go test ./...
       - name: Render the demo images (no window needed)
         if: runner.os == 'Linux'
-        run: go run ./cmd/lumio-pawpal --gif
+        run: go run ./cmd/pawpal --gif
       - name: Build and self-test the overlay on real Windows
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          go build -o lumio-pawpal.exe ./cmd/lumio-pawpal
-          ./lumio-pawpal.exe --version
+          go build -o pawpal.exe ./cmd/pawpal
+          ./pawpal.exe --version
           $env:LUMIO_SNAPSHOT = "$PWD/real-window.png"
-          $p = Start-Process -FilePath ./lumio-pawpal.exe -ArgumentList '--selftest' -NoNewWindow -Wait -PassThru
+          $p = Start-Process -FilePath ./pawpal.exe -ArgumentList '--selftest' -NoNewWindow -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "selftest failed with exit code $($p.ExitCode)" }
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Windows'

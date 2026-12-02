@@ -2,7 +2,7 @@
 
 package main
 
-import "github.com/lumiocraft/lumio-pawpal/internal/overlay"
+import "github.com/lumiocraft/pawpal/internal/overlay"
 
 func runOverlay(version string, opts options) error {
 	return overlay.Run(version, overlay.Options{Scale: opts.Scale, Char: opts.Char})

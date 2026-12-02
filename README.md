@@ -5,9 +5,9 @@
 <h1 align="center">Lumio PawPal</h1>
 
 <p align="center">
-  <a href="https://github.com/lumiocraft/lumio-pawpal/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-pawpal/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/lumiocraft/lumio-pawpal/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-pawpal?color=555555" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-pawpal?color=555555" alt="License: MIT"></a>
+  <a href="https://github.com/lumiocraft/pawpal/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/pawpal/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/lumiocraft/pawpal/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/pawpal?color=555555" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/pawpal?color=555555" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555" alt="Platform">
 </p>
 
@@ -54,15 +54,15 @@ Right-click the tray icon and pick **Pet** to switch, **Size** for Tiny / Small 
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-pawpal-1.0.2-windows-amd64.zip` (`arm64` for Windows on ARM).
-2. Unzip it anywhere and double-click `lumio-pawpal.exe`.
+1. Open the [latest release](../../releases/latest) and download `pawpal-1.0.2-windows-amd64.zip` (`arm64` for Windows on ARM).
+2. Unzip it anywhere and double-click `pawpal.exe`.
 3. A pet appears near the bottom right and a little icon appears in the tray.
 
 No installer, no admin rights, no background service, no account. Delete the folder to remove it (use **Quit** in the tray menu first, and turn off **Start with Windows** if you enabled it).
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) in a few seconds and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-pawpal-1.0.2-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash pawpal-1.0.2-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 
@@ -98,13 +98,13 @@ We looked at what people complain about with the classics (Shimeji, Shijima, VPe
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-pawpal.git
-cd lumio-pawpal
+git clone https://github.com/lumiocraft/pawpal.git
+cd pawpal
 go test ./...
-GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-pawpal.exe ./cmd/lumio-pawpal
+GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o pawpal.exe ./cmd/pawpal
 ```
 
-On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/lumio-pawpal --gif` regenerates the README images on any OS (no window needed).
+On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/pawpal --gif` regenerates the README images on any OS (no window needed).
 
 ## How it works
 

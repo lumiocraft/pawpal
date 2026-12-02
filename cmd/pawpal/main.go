@@ -1,4 +1,4 @@
-// Command lumio-pawpal puts a tiny pet on your Windows desktop that follows
+// Command pawpal puts a tiny pet on your Windows desktop that follows
 // your cursor, pounces when you stop moving, gets petted when you click it and
 // naps when you leave it alone.
 package main
@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/lumiocraft/lumio-pawpal/internal/pet"
+	"github.com/lumiocraft/pawpal/internal/pet"
 )
 
 var version = "dev"
@@ -25,7 +25,7 @@ func main() {
 	flag.Parse()
 
 	if *showVersion {
-		fmt.Println("lumio-pawpal", version)
+		fmt.Println("pawpal", version)
 		return
 	}
 
@@ -49,7 +49,7 @@ func main() {
 
 	opts := options{Scale: *scale, Char: *charKey}
 	if err := runOverlay(version, opts); err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-pawpal:", err)
+		fmt.Fprintln(os.Stderr, "pawpal:", err)
 		os.Exit(1)
 	}
 }
