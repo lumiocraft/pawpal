@@ -128,3 +128,7 @@ Versions before this rename kept their settings in `%AppData%\Lumio\PawPal` and 
 ## License
 
 MIT, see [LICENSE](LICENSE). The pets are original art drawn in code by this project.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
