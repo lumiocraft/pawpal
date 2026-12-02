@@ -47,6 +47,11 @@ func main() {
 		return
 	}
 
+	if *scale != 0 && (*scale < 0.6 || *scale > 1.4) {
+		fmt.Fprintln(os.Stderr, "pawpal: -scale must be between 0.6 and 1.4 (0 uses your saved size)")
+		os.Exit(2)
+	}
+
 	opts := options{Scale: *scale, Char: *charKey}
 	if err := runOverlay(version, opts); err != nil {
 		fmt.Fprintln(os.Stderr, "pawpal:", err)
