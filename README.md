@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/demo.gif" alt="Lumio PawPal: a small cat chases the cursor, pounces, gets petted and naps" width="360">
+  <img src="assets/demo.gif" alt="PawPal: a small cat chases the cursor, pounces, gets petted and naps" width="360">
 </p>
 
-<h1 align="center">Lumio PawPal</h1>
+<h1 align="center">PawPal</h1>
 
 <p align="center">
   <a href="https://github.com/lumiocraft/pawpal/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/pawpal/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -124,10 +124,3 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/paw
 ## License
 
 MIT, see [LICENSE](LICENSE). The pets are original art drawn in code by this project.
-
-<p align="center">
-  Made by <b>Lumio</b>: small, cute things for your desktop.<br>
-  <a href="https://payhip.com/lumiodigitalshop">Payhip</a> &middot;
-  <a href="https://www.redbubble.com/people/LumioDesignsCo/shop">Redbubble</a> &middot;
-  <a href="https://ko-fi.com/lumiostudio">Ko-fi</a>
-</p>

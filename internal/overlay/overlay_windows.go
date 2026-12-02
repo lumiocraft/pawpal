@@ -390,7 +390,7 @@ func (a *app) init() error {
 	}
 	hwnd, _, e := pCreateWindowEx.Call(
 		wsExLayered|wsExTopmost|wsExToolWindow|wsExNoActivate,
-		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Lumio PawPal"))), wsPopup,
+		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("PawPal"))), wsPopup,
 		0, 0, uintptr(a.w), uintptr(a.h), 0, 0, inst, 0)
 	if hwnd == 0 {
 		return fmt.Errorf("CreateWindowEx: %w", e)
@@ -667,7 +667,7 @@ func (a *app) showMenu() {
 	add := func(m uintptr, flags uintptr, id uintptr, text string) {
 		pAppendMenu.Call(m, flags, id, uintptr(unsafe.Pointer(u16(text))))
 	}
-	add(menu, mfString|mfGrayed, 0, "Lumio PawPal "+a.version)
+	add(menu, mfString|mfGrayed, 0, "PawPal "+a.version)
 	add(menu, mfSeparator, 0, "")
 	for i, c := range pet.Critters {
 		f := uintptr(mfString)
@@ -702,7 +702,7 @@ func (a *app) showMenu() {
 		f |= mfChecked
 	}
 	add(menu, f, idAutorun, "Start with Windows")
-	add(menu, mfString, idGitHub, "Lumio on GitHub")
+	add(menu, mfString, idGitHub, "PawPal on GitHub")
 	add(menu, mfSeparator, 0, "")
 	add(menu, mfString, idQuit, "Quit")
 
@@ -764,7 +764,7 @@ func (a *app) setScale(scale float64) {
 func (a *app) trayData() notifyIconData {
 	nd := notifyIconData{Hwnd: a.hwnd, ID: 1, Flags: nifMessage | nifIcon | nifTip, CallbackMessage: trayMsg, Icon: a.icon}
 	nd.Size = uint32(unsafe.Sizeof(nd))
-	tip, _ := windows.UTF16FromString("Lumio PawPal")
+	tip, _ := windows.UTF16FromString("PawPal")
 	copy(nd.Tip[:], tip)
 	return nd
 }
