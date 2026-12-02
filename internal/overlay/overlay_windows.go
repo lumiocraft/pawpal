@@ -19,6 +19,7 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
+	"github.com/lumiocraft/pawpal/internal/migrate"
 	"github.com/lumiocraft/pawpal/internal/pet"
 )
 
@@ -122,11 +123,12 @@ const (
 	idCharBase = 20
 	idSizeBase = 40
 
-	trayMsg    = wmApp + 1
-	timerID    = 1
-	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
-	runValue   = "LumioPawPal"
-	repoURL    = "https://github.com/lumiocraft/pawpal"
+	trayMsg     = wmApp + 1
+	timerID     = 1
+	runKeyPath  = `Software\Microsoft\Windows\CurrentVersion\Run`
+	runValue    = "PawPal"
+	oldRunValue = "LumioPawPal"
+	repoURL     = "https://github.com/lumiocraft/pawpal"
 
 	baseCanvas = 240.0
 	groundFrac = 0.84
@@ -201,7 +203,7 @@ type Options struct {
 	Char  string
 }
 
-// Config is stored in %AppData%\Lumio\PawPal\config.json.
+// Config is stored in %AppData%\PawPal\config.json.
 type Config struct {
 	X      int32   `json:"x,omitempty"`
 	Y      int32   `json:"y,omitempty"`
@@ -251,10 +253,21 @@ func cfgPath() string {
 	if err != nil {
 		dir = os.TempDir()
 	}
+	return filepath.Join(dir, "PawPal", "config.json")
+}
+
+// oldCfgPath is where versions before the rename kept the settings.
+func oldCfgPath() string {
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		dir = os.TempDir()
+	}
 	return filepath.Join(dir, "Lumio", "PawPal", "config.json")
 }
 
 func (a *app) loadConfig() {
+	migrateAutorun()
+	_, _ = migrate.CopyOnce(oldCfgPath(), cfgPath())
 	a.cfg = Config{Scale: 1.0, Follow: true, Char: pet.Critters[0].Key}
 	if b, err := os.ReadFile(cfgPath()); err == nil {
 		_ = json.Unmarshal(b, &a.cfg)
@@ -291,7 +304,7 @@ func Run(version string, opts Options) error {
 	defer runtime.UnlockOSThread()
 
 	pSetProcessDPIAware.Call()
-	name := u16(`Local\LumioPawPalSingleton`)
+	name := u16(`Local\PawPalSingleton`)
 	h, _, err := pCreateMutex.Call(0, 0, uintptr(unsafe.Pointer(name)))
 	if h == 0 {
 		return fmt.Errorf("mutex: %w", err)
@@ -377,7 +390,7 @@ func (a *app) init() error {
 
 	inst, _, _ := pGetModuleHandle.Call(0)
 	cur, _, _ := pLoadCursor.Call(0, 32649)
-	cls := u16("LumioPawPalWindow")
+	cls := u16("PawPalWindow")
 	wc := wndClassEx{
 		Size:      uint32(unsafe.Sizeof(wndClassEx{})),
 		WndProc:   syscall.NewCallback(wndProc),
@@ -654,9 +667,11 @@ func (a *app) setAutorun(on bool) {
 	if on {
 		if exe, err := os.Executable(); err == nil {
 			_ = k.SetStringValue(runValue, `"`+exe+`"`)
+			_ = k.DeleteValue(oldRunValue)
 		}
 	} else {
 		_ = k.DeleteValue(runValue)
+		_ = k.DeleteValue(oldRunValue)
 	}
 }
 
@@ -812,4 +827,19 @@ func makeIcon(img *image.NRGBA) uintptr {
 	pDeleteObject.Call(colr)
 	pDeleteObject.Call(mask)
 	return icon
+}
+
+// migrateAutorun copies the startup entry of older versions (the old value
+// name) to the new name once. It never overwrites the new value and leaves
+// the old one in place; switching Start with Windows off or on removes it.
+func migrateAutorun() {
+	k, err := registry.OpenKey(registry.CURRENT_USER, runKeyPath, registry.QUERY_VALUE|registry.SET_VALUE)
+	if err != nil {
+		return
+	}
+	defer k.Close()
+	_, _ = migrate.CopyValueOnce(
+		func(n string) (string, bool) { v, _, err := k.GetStringValue(n); return v, err == nil },
+		func(n, v string) error { return k.SetStringValue(n, v) },
+		oldRunValue, runValue)
 }

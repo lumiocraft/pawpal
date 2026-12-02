@@ -80,7 +80,7 @@ Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash 
 - **No network code at all.** The exe makes no connections and sends nothing anywhere.
 - **No keyboard hook.** It never reads what you type. It asks Windows where the cursor is, 30 times a second, and that is the only input it sees.
 - **No screen capture.** It cannot see your windows or your screen contents.
-- **One config file**, `%AppData%\Lumio\PawPal\config.json`, holding the pet you picked, its size, whether it follows the cursor and where you last dropped it.
+- **One config file**, `%AppData%\PawPal\config.json`, holding the pet you picked, its size, whether it follows the cursor and where you last dropped it.
 
 That is why the download is small and why antivirus tools should stay quiet about it.
 
@@ -120,6 +120,10 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/paw
 - Not code-signed, so SmartScreen warns the first time. That is expected for a free unsigned exe.
 - Nobody has watched it on a real desktop yet: it is tested by unit tests and by a real Windows runner in CI (`--selftest` builds the window and draws 180 frames), not by human eyes on a physical PC. If something looks off, please open an issue with your Windows version.
 - The pet is always on top. If that bothers you in a full-screen game, use **Pause** or quit it.
+
+## Upgrading from an older version
+
+Versions before this rename kept their settings in `%AppData%\Lumio\PawPal` and a startup entry named `LumioPawPal`. On first start the settings are copied to `%AppData%\PawPal` and the startup entry is copied to `PawPal`. Nothing is overwritten and the old settings folder is left in place, so you can delete it once you are happy.
 
 ## License
 
